@@ -1,0 +1,167 @@
+import readline from "readline";
+
+function case1() {
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    
+    rl.question("input: ", (answer) => {
+    
+        
+        type SymbolKey = '0' | '1' | '2';
+        const arrSymbolTag:  Record<SymbolKey, string[]> = {
+            '0': ['(', ')'],
+            '1': ['[', ']'],
+            '2': ['{', '}'],
+        };
+
+        const char:string[] = answer.split("")
+        
+        if (char.length % 2 != 0) {
+            console.log(false)
+            return
+        }
+        
+
+        const startIndex = (char.length / 2) - 1;
+
+        let foundKey: SymbolKey | undefined;
+        let increaseIndex: number = 1;
+
+        let arrVlid: boolean[] = [];
+
+        for (let i:number = startIndex ; i >= 0; i -- ) {
+
+            console.log(`char[${i }] `,char[i])
+                        
+            for (const key in arrSymbolTag) {
+                if (arrSymbolTag[key as SymbolKey].includes(char[i])) {
+                    foundKey = (key) as SymbolKey;
+                    if (arrSymbolTag[key as SymbolKey][1] == char[i + increaseIndex]) {
+                        arrVlid.push(true)
+                    }else{
+                        arrVlid.push(false)
+                    }
+                    break;
+                }
+            }
+            increaseIndex += 2
+        }
+
+        console.log(arrVlid )
+        console.log((arrVlid.every((i: boolean) => i === true))? true : false)
+     
+        
+    
+        // const hasTag1 = arrSymbolTag['0'].some((i:string) => char.includes(i))
+        // const hasTag2 = arrSymbolTag['1'].some((i:string) => char.includes(i))
+        // const hasTag3 = arrSymbolTag['2'].some((i:string) => char.includes(i))
+    
+    
+        // const activeTag = [
+        //     hasTag1 && "0",
+        //     hasTag2 && "1",
+        //     hasTag3 && "2"
+        // ].filter(Boolean);
+    
+        // let count = 0;
+
+        // count += activeTag.reduce((acc, key) => {
+        //     if (arrSymbolTag[key as SymbolKey]){
+        //         return acc + (arrSymbolTag[key as SymbolKey].every((t: string) => char.includes(t)) ? 1 : 0 )
+        //     }
+        //     return acc;
+        // }, 0)
+        // console.log('count',count)
+        // console.log('activeTag',activeTag)
+        // console.log(count == activeTag.length ? true : false)
+
+     
+      rl.close();
+    });
+}
+
+function case2() {
+    console.log('[“TH19”, “SG20” , “TH2”]')
+    console.log(['TH19', 'SG20' , 'TH2'].sort((a, b) =>  a.localeCompare(b, undefined, { numeric: true })) )
+
+    console.log('“TH10”, “TH3Netflix” , “TH1”, “TH7”')
+    console.log(['TH1','TH3Netflix', 'TH7' , 'TH10'].sort((a, b) =>  a.localeCompare(b, undefined, { numeric: true })) )
+}
+
+function case3() {
+
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    
+    rl.question("input for search ['Mother', 'Think', 'Worthy', 'Apple', 'Android'] : ", (answer) => {
+
+        rl.question("max: ", (maxInput) => {
+            const max: number = Number(maxInput)
+            const keyword:string = answer
+    
+            const word: string[] = ['Mother', 'Think', 'Worthy', 'Apple', 'Android']
+            
+            const afterSearch = word.map((i:string) => {
+    
+                const arrChar = i.toLowerCase().split('')
+                const arrKeyWord = keyword.toLowerCase().split('')
+    
+                if (arrKeyWord.every(item => arrChar.includes(item))) {
+                    const startIndex = arrChar.findIndex((i:string) => i === arrKeyWord[0])
+    
+                    let checkEachAWord: boolean[] = [];
+                    arrKeyWord.forEach((j:string, jIndex:number) => {
+                        if (arrChar[startIndex + jIndex] == j) {
+                            checkEachAWord.push(true)
+                        } else {
+                            checkEachAWord.push(false)
+                        }
+                    })
+                    
+                    return checkEachAWord.filter((i:boolean) => i === true) ? i : false;
+                }
+                // console.log('arrChar', arrChar)
+                // console.log('arrKeyWord', arrKeyWord)
+            }).filter(Boolean);  
+    
+            console.log(afterSearch.slice(0, max).filter((w): w is string => Boolean(w)).sort((a, b) => {
+                const aIndex = a.toLowerCase().indexOf(keyword);
+                const bIndex = b.toLowerCase().indexOf(keyword);
+
+                if (aIndex === -1) return 1;
+                if (bIndex === -1) return -1;
+
+                return aIndex - bIndex;
+            }))
+            rl.close();
+        })
+        
+       
+    })
+}
+
+function case4 () {
+    
+}
+
+const mode = process.argv[2];
+
+switch (mode) {
+  case "1":
+    case1();
+    break;
+  case "2":
+    case2();
+    break;
+  case "3":
+    case3();
+  case "4":
+    case4();
+    break;
+  default:
+    console.log("ไม่มี");
+}
