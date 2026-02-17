@@ -145,6 +145,49 @@ function case3() {
 }
 
 function case4 () {
+
+    
+}
+
+function case5 () {
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+
+    rl.question("input positive: ", (number) => {
+
+        if (Number(number) < 0 ) {
+            console.log('ผิด')
+            rl.close();
+        }
+        
+        console.log(String(number).split('').map(Number).sort((a, b) => b - a).join(''))
+        rl.close();
+    })
+}
+function case6 () {
+
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+
+    rl.question("input number : ", (number) => {
+        rl.question("input size: ", (inputSize) => {
+            
+            let arrNum:number[] = String(number).split(",").map((i:string) => Number(i))
+
+            const size:number = Number(inputSize)
+
+            for (let i:number = 3; i < size; i++) {
+                arrNum[i] = arrNum[i - 1] + arrNum[i - 2] + arrNum[i - 3];
+            }
+            console.log(arrNum)
+            rl.close();
+        })
+    })
+
     
 }
 
@@ -161,6 +204,12 @@ switch (mode) {
     case3();
   case "4":
     case4();
+    break;
+  case "5":
+    case5();
+    break;
+  case "6":
+    case6();
     break;
   default:
     console.log("ไม่มี");
