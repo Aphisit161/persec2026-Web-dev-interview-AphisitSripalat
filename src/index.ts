@@ -1,5 +1,5 @@
 import readline from "readline";
-
+//npm run dev:ข้อ
 function case1() {
     const rl = readline.createInterface({
       input: process.stdin,
@@ -145,7 +145,68 @@ function case3() {
 }
 
 function case4 () {
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
 
+    rl.question("input : ", (number) => {
+
+        const num:number = Number(number)
+        type key =  1 | 4 | 5 | 9 | 10 | 40 | 50 | 90 | 100 | 400 | 500 | 900 | 1000;
+        const objData: Record<key, string> = { 
+            1: 'I',
+            4: 'IV',
+            5: 'V',
+            9: 'IX',
+            10: 'X',
+            40: 'XL',
+            50: 'L',
+            90: 'XC',
+            100: 'C',
+            400: 'CD',
+            500: 'D',
+            900: 'CM',
+            1000: 'M'
+        };
+        
+        const unit:number = Math.floor( num ) % 10 
+        const ten:number = Math.floor( num/10) % 10 
+        const hun:number = Math.floor( num/100 ) % 10 
+        const thou:number = Math.floor( num/1000 ) % 10
+        const group:number[] = [ thou*1000, hun*100,  ten*10 , unit]
+        console.log(group)
+        const convertToArr = Object.keys(objData).map(Number).sort((a, b) => b - a) as key[];
+        
+        let i:number= 0;
+        const result:string[] = [];
+        group.forEach((item:number)=> {
+            let tempNumber:number =  item;
+            for(i ; i < convertToArr.length ; i++) {
+                if (tempNumber){
+                    
+                    if (tempNumber >= convertToArr[i]){
+                        if ((tempNumber - convertToArr[i]) == 0) {
+                            console.log('convertToArr[i]',{
+                                tempNumber: tempNumber,
+                                c1: convertToArr[i],
+                                c2: objData[convertToArr[i] as key],
+                            })
+                            result.push(objData[convertToArr[i] as key])
+                            break;
+                        }else{
+                             result.push(objData[convertToArr[i] as key])
+                            tempNumber = tempNumber - convertToArr[i];
+                            i = -1;
+                        }
+                    }
+                }
+            }
+
+        })
+        console.log('result', result.join(''))
+        rl.close();
+    })
     
 }
 
